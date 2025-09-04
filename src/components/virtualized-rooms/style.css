@@ -1,0 +1,52 @@
+.virtualized-rooms-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.virtualized-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.virtualized-item {
+  flex-shrink: 0;
+}
+
+.normal-rooms-grid {
+  width: 100%;
+}
+
+/* 响应式优化 */
+@media (max-width: 1200px) {
+  .virtualized-row {
+    gap: 4px;
+  }
+  
+  .virtualized-item {
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  .virtualized-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .virtualized-item {
+    width: 100% !important;
+    padding: 0;
+  }
+  
+  .normal-rooms-grid {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .normal-rooms-grid > div {
+    width: 100% !important;
+    min-width: unset;
+  }
+}

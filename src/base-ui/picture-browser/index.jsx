@@ -8,6 +8,7 @@ import IconClose from '@/assets/svg/icon-close'
 import { BrowserWrapper } from './style'
 import IconTriangleArrowBottom from '@/assets/svg/icon-triangle-arrow-bottom'
 import Indicator from '../indicator'
+import LazyImage from '@/components/lazy-image'
 import classNames from 'classnames'
 import IconTriangleArrowTop from '@/assets/svg/icon-triangle-arrow-top'
 
@@ -67,7 +68,11 @@ const PictureBrowser = memo((props) => {
               classNames="pic"
               timeout={200}
             >
-              <img src={pictureUrls[currentIndex]} alt="" />
+              <LazyImage 
+                src={pictureUrls[currentIndex]} 
+                alt={`房间图片 ${currentIndex + 1}`}
+                style={{ width: '100%', height: '100%' }}
+              />
             </CSSTransition>
           </SwitchTransition>
         </div>
@@ -94,7 +99,11 @@ const PictureBrowser = memo((props) => {
                       key={item}
                       onClick={e => bottomItemClickHandle(index)}
                     >
-                      <img src={item} alt="" />
+                      <LazyImage 
+                        src={item} 
+                        alt={`缩略图 ${index + 1}`}
+                        style={{ width: '100%', height: '100%' }}
+                      />
                     </div>
                   )
                 })
