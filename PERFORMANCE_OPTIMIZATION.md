@@ -52,13 +52,10 @@
   - 降级到普通渲染确保兼容性
 
 ### 7. **性能监控系统** ✅
-- **实现位置**: `src/utils/performance.js`
+- **实现方式**: 使用 `web-vitals`（`src/reportWebVitals.js`）
 - **监控指标**:
-  - Core Web Vitals (LCP, FID, CLS, FCP)
-  - 页面加载性能指标
-  - 长任务监控
-  - 资源加载分析
-  - 自动优化建议
+  - Core Web Vitals (LCP, FID, CLS, FCP, TTFB)
+  - 指标打印/上报接口示例
 
 ## 📊 预期性能提升
 
@@ -101,15 +98,15 @@
 />
 ```
 
-### 性能监控
+### 性能监控（使用 web-vitals）
 ```javascript
-import { performanceMonitor } from '@/utils/performance'
+import reportWebVitals from '@/reportWebVitals'
 
-// 手动生成性能报告
-performanceMonitor.generateReport()
-
-// 标记关键时间点
-performanceMonitor.mark('custom-milestone')
+// 开发环境中将指标打印到控制台，生产环境可上报到监控平台
+reportWebVitals((metric) => {
+  console.log(`[网页核心指标] ${metric.name}: ${Math.round(metric.value)}ms`, metric)
+  // TODO: 在此处将 metric 上报到你的埋点/监控系统
+})
 ```
 
 ## ⚡ 最佳实践建议
@@ -152,3 +149,4 @@ performanceMonitor.mark('custom-milestone')
 
 *优化完成时间: $(date)*
 *优化者: AI Assistant*
+

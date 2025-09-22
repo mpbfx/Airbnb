@@ -7,7 +7,7 @@ import { HomeWrapper } from './style'
 import HomeSectionV1 from './c-cpns/home-section-v1'
 import { isEmptyO } from '@/utils'
 import { changeHeaderConfigAction } from '@/store/modules/main'
-import { performanceMonitor } from '@/utils/performance'
+// 已移除手动性能监控
 
 // 懒加载次要组件
 const HomeSectionV2 = lazy(() => import('./c-cpns/home-section-v2'))
@@ -31,9 +31,7 @@ const Home = memo(() => {
   const dispatch = useDispatch()
   
   useEffect(() => {
-    // 性能标记：开始加载首页数据
-    performanceMonitor.mark('home-data-fetch-start')
-    
+    // 页面初始化：开始加载首页数据
     dispatch(fetchHomeDataAction("xxxx"))
     dispatch(changeHeaderConfigAction({ isFixed: true, topAlpha: true }))
   }, [dispatch])
@@ -41,18 +39,8 @@ const Home = memo(() => {
   // 优化渲染策略：关键内容渲染后延迟加载次要内容
   useEffect(() => {
     if (isEmptyO(goodPriceInfo) || isEmptyO(highScoreInfo)) {
-      // 性能标记：关键数据加载完成
-      performanceMonitor.mark('home-critical-data-loaded')
-      
       const timer = setTimeout(() => {
         setShowSecondary(true)
-        
-        // 开发环境下生成性能报告
-        if (process.env.NODE_ENV === 'development') {
-          setTimeout(() => {
-            performanceMonitor.generateReport()
-          }, 2000)
-        }
       }, 100) // 延迟100ms加载次要内容
       return () => clearTimeout(timer)
     }
