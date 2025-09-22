@@ -10,6 +10,7 @@ import "antd/dist/antd.less"
 import "./assets/css/index.less"
 import store from './store'
 import theme from './assets/theme'
+import reportWebVitals from './reportWebVitals'
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -21,3 +22,11 @@ root.render(
     </ThemeProvider>
   </Provider>
 );
+
+// 开发环境：打印核心指标；生产环境：可在此改为上报到监控平台
+if (process.env.NODE_ENV === 'development') {
+  reportWebVitals((metric) => {
+    // eslint-disable-next-line no-console
+    console.log(`[网页核心指标] ${metric.name}: ${Math.round(metric.value)}ms`, metric)
+  })
+}
